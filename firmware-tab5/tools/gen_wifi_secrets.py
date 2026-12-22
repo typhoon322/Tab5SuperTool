@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate gitignored Tab5 Wi-Fi headers from the local CodexPet secrets file."""
+"""Generate gitignored Tab5 Wi-Fi headers from firmware-tab5/secrets.h."""
 from __future__ import annotations
 
 import argparse
