@@ -224,7 +224,7 @@ def test_snapshot_hides_system_prompts_and_tool_names(tmp_path: Path):
     transcript = (
         tmp_path
         / "projects"
-        / "Users-yanx-ESP32-CodexPet"
+        / "Users-example-ESP32-CodexPet"
         / "agent-transcripts"
         / "abcd1234-1111-2222-3333-444444444444"
         / "abcd1234-1111-2222-3333-444444444444.jsonl"

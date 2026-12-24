@@ -193,8 +193,10 @@ def _workspace_title(path: Path) -> str:
     for i, part in enumerate(parts):
         if part == "projects" and i + 1 < len(parts):
             slug = parts[i + 1]
-            if slug.startswith("Users-yanx-"):
-                slug = slug[len("Users-yanx-") :]
+            if slug.startswith("Users-"):
+                bits = slug.split("-", 2)
+                if len(bits) == 3:
+                    slug = bits[2]
             return slug[:TITLE_MAX] or "session"
         if part == "sessions":
             return "Codex"

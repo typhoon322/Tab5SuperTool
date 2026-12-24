@@ -32,7 +32,7 @@ idf.py set-target esp32p4
 idf.py build
 ```
 
-需要 ESP-IDF 5.4.2。生成的应用镜像放到 `/Users/yanx/m5stack/bins/tab5`，通过设备上的 Launcher 安装。
+需要 ESP-IDF 5.4.2。生成的应用镜像放到 `~/m5stack/bins/tab5`，通过设备上的 Launcher 安装。
 
 ### 实时数据
 

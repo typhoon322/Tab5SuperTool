@@ -33,4 +33,4 @@ The Tab5 joins the Wi-Fi stored in `secrets.h`, finds the Mac by UDP discovery, 
 
 ## Install
 
-设备已装 Launcher。把 `build/tab5_conversation_ui.bin` 复制到 `/Users/yanx/m5stack/bins/tab5`，通过 Launcher 安装。
+设备已装 Launcher。把 `build/tab5_conversation_ui.bin` 复制到 `~/m5stack/bins/tab5`，通过 Launcher 安装。

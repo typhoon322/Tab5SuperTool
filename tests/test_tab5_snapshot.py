@@ -20,7 +20,7 @@ def test_cursor_transcript_becomes_session_with_messages(tmp_path: Path):
     transcript = (
         tmp_path
         / "projects"
-        / "Users-yanx-ESP32-CodexPet"
+        / "Users-example-ESP32-CodexPet"
         / "agent-transcripts"
         / "abcd1234-1111-2222-3333-444444444444"
         / "abcd1234-1111-2222-3333-444444444444.jsonl"
@@ -97,7 +97,7 @@ def test_codex_rollout_skips_developer_and_keeps_user_agent(tmp_path: Path):
         [
             {
                 "type": "session_meta",
-                "payload": {"cwd": "/Users/yanx/ESP32/CodexPet", "session_id": "019ffc34-f7cf-7302-b870-25bfda7b37cf"},
+                "payload": {"cwd": "/Users/example/ESP32/CodexPet", "session_id": "019ffc34-f7cf-7302-b870-25bfda7b37cf"},
             },
             {
                 "type": "response_item",

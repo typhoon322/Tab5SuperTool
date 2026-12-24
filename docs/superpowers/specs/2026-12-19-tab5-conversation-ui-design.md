@@ -2,7 +2,7 @@
 
 日期：2026-12-19  
 状态：已批准  
-仓库：`/Users/yanx/ESP32/CodexPet`  
+仓库：`CodexPet`  
 目标板：M5Stack Tab5（SKU C145/K145），出厂固件状态，当前未连接电脑
 
 ## 1. 目标

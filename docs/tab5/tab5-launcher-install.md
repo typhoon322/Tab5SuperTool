@@ -2,7 +2,7 @@
 
 检索日期：2026-12-21（北京时间）。本文只整理安装办法，没有实机操作，也没有烧录。
 
-设备已装 Launcher。生成的固件放到 `/Users/yanx/m5stack/bins/tab5`，规则见同目录 `tab5-firmware-output.md`。
+设备已装 Launcher。生成的固件放到 `~/m5stack/bins/tab5`，规则见同目录 `tab5-firmware-output.md`。
 
 **资料层级：** Launcher 是社区项目（作者 bmorcelli），不是 M5Stack 官方工具。Tab5 的下载模式、USB 口和 microSD 规格以官方文档为准。Launcher 的菜单、镜像格式和串口协议以该项目仓库、Wiki 和 M5Burner 上的社区条目为准。M5Burner 上同一发布者还有「Tab5 Launcher」（UNICAT）和「M5Tab5 Launcher 汉化版」，和本文说的 Launcher 不是同一个项目。
 
@@ -32,7 +32,7 @@ Wiki 接受三类：
 
 来源：https://github.com/bmorcelli/Launcher/wiki/Obtaining-binaries-to-launch
 
-自研时按构建系统取应用镜像，复制到 `/Users/yanx/m5stack/bins/tab5`，文件名用简单字符，扩展名必须是 `.bin`。Launcher 的 SD 列表默认只显示 `.bin`（`CFG` 里的只看 bin）。
+自研时按构建系统取应用镜像，复制到 `~/m5stack/bins/tab5`，文件名用简单字符，扩展名必须是 `.bin`。Launcher 的 SD 列表默认只显示 `.bin`（`CFG` 里的只看 bin）。
 
 - Arduino IDE：`Sketch > Export Compiled Binary`，取 `build` 目录里的 `项目名.ino.bin`，不要取 bootloader 或 partitions。项目作者在早期 issue 里也说过，Arduino 导出的应用 bin 可以直接给 Launcher，不必先合并。https://github.com/bmorcelli/Launcher/issues/2
 - PlatformIO：`pio run` 之后取 `.pio/build/<环境>/firmware.bin`
@@ -98,7 +98,7 @@ macOS 上曾经出现「看得到盘、挂载失败」。仓库 issue 记的是�
 仓库提供 `tools/serial_flasher.py`。脚本会：复位设备，等到启动画面的串口提示后发送进入 Launcher 的命令，识别合并镜像时只取出应用部分，再发送 `flash firmware` 或 `flash overwrite`。依赖 `pyserial` 和 `esptool`。这里的 esptool 只用来复位，不是 `write-flash`。
 
 ```bash
-python3 serial_flasher.py -f /Users/yanx/m5stack/bins/tab5/你的固件.bin -p /dev/cu.usbmodemXXXX --overwrite
+python3 serial_flasher.py -f ~/m5stack/bins/tab5/你的固件.bin -p /dev/cu.usbmodemXXXX --overwrite
 ```
 
 端口名以当时电脑上实际出现的串口为准。`--overwrite` 会复用同名应用已经占用的槽；不加这个参数时，脚本走 `flash firmware`。
@@ -139,7 +139,7 @@ Launcher README 和 Wiki 的建议：
 
 ## 7. 建议的日常顺序
 
-1. 编译出应用 `.bin`，放到 `/Users/yanx/m5stack/bins/tab5`。
+1. 编译出应用 `.bin`，放到 `~/m5stack/bins/tab5`。
 2. 卡已在机器里、电脑也在旁边：优先 WebUI 上传安装；没有 Wi-Fi 就开 `USB`，把文件拷到卡上再 `SD > Install`。
 3. 反复改同一固件：用 `tools/serial_flasher.py --overwrite`，确认设备停在 Launcher，而不是官方下载模式。
 4. 装完后若要换回 Launcher，重启并在启动画面点屏幕中央。
